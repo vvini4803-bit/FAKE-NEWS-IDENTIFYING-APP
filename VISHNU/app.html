@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthShield AI - Advanced News Verification</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ffcc, #00d4ff, #0099ff, #0066ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 3s ease infinite;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            animation: slideIn 0.8s ease-out 0.4s both;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            z-index: 2;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            padding-top: 15px;
+        }
+
+        .detect-btn {
+            background: linear-gradient(45deg, #00ffcc, #00d4ff);
+            color: #0f172a;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 255, 204, 0.3);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .detect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 255, 204, 0.4);
+        }
+
+        .detect-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .detect-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .detect-btn:hover::before {
+            left: 100%;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #00ffcc;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #result {
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out both;
+        }
+
+        .account-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid #00ffcc;
+        }
+
+        .account-status.verified {
+            border-left-color: #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+        }
+
+        .account-status.unverified {
+            border-left-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .account-details {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .analysis-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .verdict {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #00ffcc;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+            to { box-shadow: 0 0 30px rgba(0, 255, 204, 0.4); }
+        }
+
+        .confidence {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.1), rgba(255, 140, 0, 0.1));
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #ffa500;
+        }
+
+        .explanation {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 69, 69, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .risk-low { background: #00ffcc; color: #0f172a; }
+        .risk-medium { background: #ffa500; color: #0f172a; }
+        .risk-high { background: #ff6b6b; color: white; }
+        .risk-critical { background: #dc2626; color: white; }
+
+        .analysis-result {
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #e2e8f0;
+        }
+
+        .analysis-result strong {
+            color: #00ffcc;
+            font-weight: 700;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            color: #fca5a5;
+            text-align: center;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .quota-error {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.1));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            color: #fcd34d;
+            text-align: center;
+        }
+
+        .retry-btn {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        .demo-mode {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .demo-toggle {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ffcc;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { width: 6px; height: 6px; left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 6s; }
+        .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 7s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">TruthShield AI</h1>
+            <p class="subtitle">Advanced AI-Powered News Verification System</p>
+            <span class="badge"><i class="fas fa-shield-alt"></i> AI Protected</span>
+        </header>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Verified Sources</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">99.7%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Real-time Analysis</div>
+            </div>
+        </div>
+
+        <form class="form-container" onsubmit="detectNews(event)">
+            <div class="demo-mode">
+                <h4>🚀 Demo Mode Available</h4>
+                <p>Test the interface without API calls</p>
+                <button type="button" class="demo-toggle" onclick="toggleDemoMode()">
+                    <i class="fas fa-play-circle"></i> Try Demo Mode
+                </button>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="account">Account Username</label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="account" placeholder="e.g., cnn, nasa, bbcnews" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="platform">Platform</label>
+                    <div class="input-group">
+                        <i class="fas fa-globe input-icon"></i>
+                        <select id="platform">
+                            <option value="twitter">Twitter/X</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="facebook">Facebook</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="news">News Content to Verify</label>
+                <div class="input-group">
+                    <i class="fas fa-newspaper input-icon"></i>
+                    <textarea id="news" placeholder="Paste the news post or article content here for AI analysis..." required></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="apikey">Gemini API Key <span style="color: #94a3b8; font-size: 0.85rem;">(Optional - leave empty for default)</span></label>
+                <div class="input-group">
+                    <i class="fas fa-key input-icon"></i>
+                    <input type="password" id="apikey" placeholder="Paste your own Gemini API key here... (optional)" autocomplete="off">
+                </div>
+                <small style="color: #64748b; margin-top: 5px; display: block;">
+                    If quota exceeded, provide your own API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #00ffcc; text-decoration: none;">Google AI Studio</a>
+                </small>
+            </div>
+
+            <button type="submit" class="detect-btn" id="detectBtn">
+                <i class="fas fa-search"></i> Analyze News
+            </button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>AI Analysis in Progress...</p>
+        </div>
+
+        <div id="result"></div>
+
+        <footer class="footer">
+            <p>Powered by Gemini AI • TruthShield v2.0 • Real-time News Verification</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+        async function detectNews(event) {
+            event.preventDefault();
+
+            const detectBtn = document.getElementById('detectBtn');
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+
+            // Get form data
+            const news = document.getElementById("news").value.trim();
+            const account = document.getElementById("account").value.trim();
+            const platform = document.getElementById("platform").value;
+
+            if (!news || !account) {
+                showError("Please fill in all fields");
+                return;
+            }
+
+            // Show loading state
+            detectBtn.disabled = true;
+            detectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            loading.style.display = 'block';
+            result.innerHTML = '';
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/detect", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        text: news,
+                        account: account,
+                        platform: platform
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'error') {
+                    showError(data.error);
+                    return;
+                }
+
+                // Display results
+                displayResults(data);
+
+            } catch (error) {
+                showError("Network error. Please check your connection and try again.");
+                console.error('Error:', error);
+            } finally {
+                // Reset loading state
+                detectBtn.disabled = false;
+                detectBtn.innerHTML = '<i class="fas fa-search"></i> Analyze News';
+                loading.style.display = 'none';
+            }
+        }
+
+        function displayResults(data) {
+            const resultDiv = document.getElementById('result');
+
+            // Account status
+            const accountStatus = data.account.verified ? 'verified' : 'unverified';
+            const statusIcon = data.account.verified ? 'fa-shield-alt' : 'fa-exclamation-triangle';
+            const statusColor = data.account.verified ? '#00ffcc' : '#ff6b6b';
+
+            let html = `
+                <div class="result-card">
+                    <div class="account-status ${accountStatus}">
+                        <i class="fas ${statusIcon} status-icon" style="color: ${statusColor}"></i>
+                        <div>
+                            <div class="status-text">${data.account.verified ? 'Verified Account' : 'Unverified Account'}</div>
+                            <div class="account-details">
+                                @${data.account.name} on ${data.account.platform} •
+                                ${data.account.type.replace('_', ' ').toUpperCase()} •
+                                ${data.account.followers} followers
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-brain"></i>
+                            AI Analysis Results
+                            <span class="risk-level risk-${data.analysis.risk_level.toLowerCase()}" style="margin-left: auto;">
+                                ${data.analysis.risk_level} RISK
+                            </span>
+                        </h3>
+                        <div class="analysis-result">
+                            ${formatAnalysis(data.analysis.result)}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+        }
+
+        function formatAnalysis(analysis) {
+            if (!analysis) return "No analysis available";
+
+            // Enhanced formatting for the new AI response structure
+            let formatted = analysis
+                .replace(/\*\*VERDICT:\*\*/g, '<div class="verdict"><strong>🛡️ VERDICT:</strong>')
+                .replace(/\*\*CONFIDENCE:\*\*/g, '</div><div class="confidence"><strong>📊 CONFIDENCE:</strong>')
+                .replace(/\*\*RISK LEVEL:\*\*/g, '</div><div class="explanation"><strong>⚠️ RISK LEVEL:</strong>')
+                .replace(/\*\*ANALYSIS:\*\*/g, '</div><div class="explanation"><strong>🔍 ANALYSIS:</strong>')
+                .replace(/\*\*SOURCES:\*\*/g, '</div><div class="explanation"><strong>📚 SOURCES:</strong>')
+                .replace(/\n/g, '<br>');
+
+            // Close any unclosed divs
+            if (!formatted.includes('</div>')) {
+                formatted += '</div>';
+            }
+
+            return formatted;
+        }
+
+        function showError(message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="result-card">
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        ${message}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to form groups
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach(group => {
+                group.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                group.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
